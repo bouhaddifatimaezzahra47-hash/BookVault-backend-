@@ -10,7 +10,7 @@ here is a quick walkthrough of BookVault in action:
 - users can browse books by categories
 - users can add books to their favorites
 - there is a secure login system
-- 
+  
 ## Built with :
 - Backend: python,Django
 - Frontend: HTML5, CSS3 , JavaScript
