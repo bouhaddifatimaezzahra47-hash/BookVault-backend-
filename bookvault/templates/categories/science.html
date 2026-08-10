@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookVault | Science</title>
+    <meta name="description" content="Browse science books and discover ideas that inspire curiosity and learning.">
+    <link rel="stylesheet" href="{% static 'css/science.css' %}">
+</head>
+<body class="theme-light category-page science-page">
+    <header class="topbar">
+        <a href="{% url 'home' %}" class="brand">📚 BookVault</a>
+        <nav class="topnav">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'login' %}" class="nav-btn">Login</a>
+            <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">🌙</button>
+        </nav>
+    </header>
+
+    <main class="category-shell">
+        <section class="page-hero">
+            <div class="hero-copy">
+                <p class="eyebrow">SCIENCE</p>
+                <h1>Unlock curiosity with <span>big ideas</span>.</h1>
+                <p>
+                    Discover books that explain the world around us, spark discovery, and help you
+                    think more deeply about nature, research, and innovation.
+                </p>
+            </div>
+            <div class="hero-card">
+                <span class="hero-icon">🔬</span>
+                <strong>Science Library</strong>
+                <small>Explore new discoveries</small>
+            </div>
+        </section>
+
+        <section class="controls-panel">
+            <div class="search-box">
+                <label for="bookSearch">Search by name</label>
+                <input type="text" id="bookSearch" placeholder="Search book name..." aria-label="Search by book name">
+            </div>
+            <div class="filter-box">
+                <label for="bookFilter">Filter by name</label>
+                <select id="bookFilter" aria-label="Filter books by name">
+                    <option value="all">All</option>
+                    <option value="a-f">A–F</option>
+                    <option value="g-m">G–M</option>
+                    <option value="n-z">N–Z</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="book-grid" aria-live="polite">
+            {% if books %}
+                {% for book in books %}
+                    <article class="book-card" data-title="{{ book.title|lower }}" data-letter="{{ book.title|first|lower }}">
+                        <div class="book-cover">
+                            {% if book.image %}
+                                <img src="{{ book.image.url }}" alt="{{ book.title }} cover">
+                            {% else %}
+                                <div class="cover-placeholder">📘</div>
+                            {% endif %}
+                        </div>
+                        <div class="book-info">
+                            <p class="book-category">Science</p>
+                            <h3>{{ book.title }}</h3>
+                            <p class="book-author">{{ book.author|default:'Unknown Author' }}</p>
+                            <p class="book-description">{{ book.description|default:'A fascinating science read for curious minds.' }}</p>
+                            <a href="{{ book.link }}" target="_blank" rel="noopener noreferrer" class="read-btn">Read Book →</a>
+                        </div>
+                    </article>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">📚</div>
+                    <h3>No science books yet</h3>
+                    <p>Books will appear here when added to this category.</p>
+                </div>
+            {% endif %}
+        </section>
+
+        <p id="noResults" class="no-results" hidden>No books match your search.</p>
+    </main>
+
+    <footer class="footer">
+        <p>BookVault • Learn • Read • Grow</p>
+    </footer>
+
+    <script src="{% static 'js/science.js' %}"></script>
+</body>
+</html>

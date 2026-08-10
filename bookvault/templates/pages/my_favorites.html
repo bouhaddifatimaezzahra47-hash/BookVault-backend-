@@ -1,0 +1,459 @@
+
+{% load static %}
+
+{% block content %}
+
+<title>My Favorites | BookVault</title>
+
+<link rel="stylesheet" href="{% static 'css/my_favorites.css' %}">
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <a href="{% url 'home' %}" class="logo">
+        📚 BookVault
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+
+        <li>
+            <a href="{% url 'home' %}">Home</a>
+        </li>
+
+        <li>
+            <a href="{% url 'home' %}#books">Books</a>
+        </li>
+
+        <li>
+            <a href="{% url 'home' %}#categories">Categories</a>
+        </li>
+
+        <li>
+            <a href="{% url 'about' %}">About</a>
+        </li>
+
+        <li>
+            <a href="#" class="favorites-link active">
+                ❤️ Favorites
+            </a>
+        </li>
+
+    </ul>
+
+    <div class="nav-actions">
+
+        <button
+            class="theme-btn"
+            id="themeBtn"
+            aria-label="Toggle theme">
+            🌙
+        </button>
+
+        <button
+            class="menu-btn"
+            id="menuBtn"
+            aria-label="Open menu">
+            ☰
+        </button>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= MAIN ================= -->
+
+<main>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="favorites-hero">
+
+        <div class="hero-content">
+
+            <p class="eyebrow">
+                YOUR PERSONAL LIBRARY
+            </p>
+
+            <h1>
+                Welcome back,
+                <span>{{ user.first_name|default:user.username }}</span> 👋
+            </h1>
+
+            <p class="hero-description">
+                Search for your favorite books and build
+                your own personal collection.
+            </p>
+
+        </div>
+
+
+        <div class="hero-decoration">
+
+            <div class="glow glow-one"></div>
+            <div class="glow glow-two"></div>
+
+            <div class="reading-card">
+
+                <div class="reading-icon">
+                    ❤️
+                </div>
+
+                <h3>
+                    Your Reading Space
+                </h3>
+
+                <p>
+                    Choose the books you love
+                    and keep them close.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= STATS ================= -->
+
+    <section class="stats-section">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                ❤️
+            </div>
+
+            <div>
+
+                <strong id="favoriteCount">
+                    {{favorites|length}}
+                </strong>
+
+                <span>
+                    Favorite Books
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                📚
+            </div>
+
+            <div>
+
+                <strong>
+                    {{ Book|length }}
+                </strong>
+
+                <span>
+                    Books Available
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                🌱
+            </div>
+
+            <div>
+
+                <strong>
+                    BookVault
+                </strong>
+
+                <span>
+                    Your Reading Journey
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FIND A BOOK ================= -->
+
+    <section class="find-section">
+
+        <div class="section-header centered">
+
+            <p class="eyebrow">
+                BUILD YOUR COLLECTION
+            </p>
+
+            <h2>
+                Find a Book
+            </h2>
+
+            <p>
+                Type the name of a book and choose it
+                to add it to your favorites.
+            </p>
+
+        </div>
+
+
+        <!-- SEARCH -->
+
+        <div class="search-container">
+
+            <span class="search-icon">
+                🔍
+            </span>
+
+            <input
+                type="text"
+                id="bookSearch"
+                placeholder="Search for a book..."
+                autocomplete="off"
+            >
+
+            <button
+                type="button"
+                id="clearSearch"
+                class="clear-search">
+                ×
+            </button>
+
+        </div>
+
+
+        <!-- SEARCH RESULTS -->
+
+        <div
+            class="search-results"
+            id="searchResults">
+
+            {% for x in Book %}
+
+                <article
+                    class="search-book-card"
+                    data-title="{{ x.title|lower }}"
+                    data-book-id="{{ x.id }}">
+
+                    <div class="search-book-image">
+
+                        <img
+                            src="{{ x.image.url }}"
+                            alt="{{ x.title }}"
+                        >
+
+                    </div>
+
+                    <div class="search-book-content">
+
+                        <h3>
+                            {{ x.title }}
+                        </h3>
+
+                        <p>
+                            {{ x.description }}
+                        </p>
+
+                        <div class="select-book">
+
+                            <button type="button" class="favorite-btn"data-book-id="{{ x.id }}">
+                            ♡
+                            </button>
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- NO RESULTS -->
+
+        <div
+            class="no-results"
+            id="noResults">
+
+            <div>
+                🔍
+            </div>
+
+            <h3>
+                No book found
+            </h3>
+
+            <p>
+                Try searching with another book name.
+            </p>
+
+        </div>
+
+
+        <!-- INITIAL MESSAGE -->
+
+        <div
+            class="search-message"
+            id="searchMessage">
+
+            <div>
+                📚
+            </div>
+
+            <h3>
+                Find your next favorite
+            </h3>
+
+            <p>
+                Start typing a book name above.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FAVORITES ================= -->
+
+    <section class="favorites-section">
+
+        <div class="section-header">
+
+            <div>
+
+                <p class="eyebrow">
+                    YOUR COLLECTION
+                </p>
+
+                <h2>
+                    My Favorite Books
+                </h2>
+
+                <p>
+                    Your selected books will appear here.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="favorite-container"
+            id="favoriteContainer">
+
+            {% for x in favorites %}
+
+                <article
+                    class="favorite-card"
+                    data-book-id="{{ x.id }}">
+
+                    <div class="favorite-image">
+
+                        <img
+                            src="{{ x.image.url }}"
+                            alt="{{ x.title }}"
+                        >
+
+                    </div>
+
+                    <div class="favorite-content">
+
+                        <h3>
+                            {{ x.title }}
+                        </h3>
+
+                        <p>
+                            {{ x.description }}
+                        </p>
+
+                        <div class="favorite-actions">
+
+                            <a
+                                href="{{ x.link }}"
+                                target="_blank"
+                                class="read-btn">
+                                Read Book →
+                            </a>
+
+                            <button
+                                type="button"
+                                class="remove-btn"
+                                data-book-id="{{ x.id }}">
+                                ♥
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div
+                    class="empty-state"
+                    id="emptyState">
+
+                    <div class="empty-icon">
+                        📚
+                    </div>
+
+                    <h3>
+                        Your shelf is waiting
+                    </h3>
+
+                    <p>
+                        Search for a book above and
+                        click it to add your first favorite.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-logo">
+        📚 BookVault
+    </div>
+
+    <p>
+        Learn • Read • Grow
+    </p>
+
+    <div class="footer-line"></div>
+
+    <p class="copyright">
+        © 2026 BookVault
+    </p>
+
+</footer>
+
+
+<script src="{% static 'js/my_favorites.js' %}"></script>
+
+{% endblock %}
+

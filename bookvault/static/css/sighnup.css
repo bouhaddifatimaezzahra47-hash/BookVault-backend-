@@ -1,0 +1,184 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(135deg, #F4F8F4, #DDEFE0);
+
+    padding: 30px 15px;
+}
+
+.container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.signup-box {
+    width: 420px;
+    background: white;
+    padding: 40px 45px;
+    border-radius: 25px;
+
+    box-shadow: 0 20px 40px rgba(0, 0, 0, .15);
+
+    text-align: center;
+
+    animation: fade .8s ease;
+}
+
+.logo {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+.signup-box h1 {
+    color: #2E7D32;
+    margin-bottom: 8px;
+    font-size: 30px;
+}
+
+.signup-box > p {
+    color: #888;
+    margin-bottom: 30px;
+}
+
+.input-box {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 14px 15px;
+
+    font-size: 16px;
+
+    border: none;
+    border-bottom: 2px solid #ddd;
+
+    outline: none;
+    background: none;
+
+    transition: .3s;
+}
+
+.input-box label {
+    position: absolute;
+
+    left: 15px;
+    top: 14px;
+
+    color: #999;
+
+    pointer-events: none;
+
+    transition: .3s;
+
+    background: white;
+    padding: 0 5px;
+}
+
+.input-box input:focus {
+    border-color: #2E7D32;
+}
+
+.input-box input:focus + label,
+.input-box input:valid + label {
+    top: -10px;
+    left: 10px;
+
+    font-size: 13px;
+
+    color: #2E7D32;
+}
+
+#passwordMessage {
+    font-size: 13px;
+    margin-top: -10px;
+    margin-bottom: 15px;
+    min-height: 18px;
+}
+
+button {
+    width: 100%;
+
+    padding: 15px;
+
+    border: none;
+    border-radius: 50px;
+
+    background: #2E7D32;
+    color: white;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+button:hover {
+    background: #1B5E20;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 10px 20px rgba(46, 125, 50, .35);
+}
+
+button:disabled {
+    background: #9E9E9E;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+a {
+    display: block;
+
+    margin-top: 20px;
+
+    color: #2E7D32;
+
+    text-decoration: none;
+
+    font-size: 14px;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 500px) {
+
+    .signup-box {
+        width: 100%;
+        padding: 35px 25px;
+    }
+
+    .signup-box h1 {
+        font-size: 26px;
+    }
+
+}

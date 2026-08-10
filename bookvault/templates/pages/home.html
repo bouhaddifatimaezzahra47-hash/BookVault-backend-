@@ -1,0 +1,157 @@
+
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookVault | Discover Great Reads</title>
+    <meta name="description" content="BookVault helps you explore free books, discover new ideas, and read more every day.">
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+<body class="theme-light">
+
+    <nav class="navbar">
+        <a href="#home" class="logo" aria-label="BookVault home">📚 BookVault</a>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#books">Books</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="{% url 'about' %}">About</a></li>
+            <li><a href="{% url 'login' %}" class="login-btn">Login</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">🌙</button>
+            <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="eyebrow">WELCOME TO BOOKVAULT</p>
+                <h1>Discover your next <span>great read.</span></h1>
+                <p class="hero-description">
+                    Explore a growing library of free books, useful ideas, and inspiring stories
+                    designed to help you learn, grow, and enjoy every page.
+                </p>
+
+                <div class="hero-buttons">
+                    <button class="main-btn" id="exploreBtn">Explore Books →</button>
+                    <a href="{% url 'about' %}" class="outline-btn">About Us</a>
+                </div>
+
+            </div>
+
+            <div class="hero-visual" aria-hidden="true">
+                <div class="orb orb-one"></div>
+                <div class="orb orb-two"></div>
+                <div class="book-shape">📖</div>
+            </div>
+        </section>
+
+        <section class="books-section" id="books">
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">OUR COLLECTION</p>
+                    <h2>Featured Books</h2>
+                </div>
+                <p>Find something interesting to read.</p>
+            </div>
+
+            <div class="search-container">
+                <input type="text" id="bookSearch" placeholder="🔍 Search for a book...">
+            </div>
+
+            <div class="book-container" id="bookContainer">
+                {% for x in book %}
+                    <article class="book-card" data-title="{{ x.title|lower }}">
+                        <div class="book-image">
+                            <img src="{{ x.image.url }}" alt="{{ x.title }}">
+                        </div>
+                        <div class="book-content">
+                            <h3>{{ x.title }}</h3>
+                            <p>{{ x.description }}</p>
+                            <a href="{{ x.link }}" target="_blank" class="read-btn">Read Book →</a>
+                        </div>
+                    </article>
+                {% empty %}
+                    <div class="no-books">
+                        <div class="no-books-icon">📚</div>
+                        <h3>No books available yet</h3>
+                        <p>Add books from the Django admin panel.</p>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <p id="noResults" class="no-results">No books found.</p>
+        </section>
+
+        <section class="categories" id="categories">
+            <div class="section-header centered">
+                <p class="eyebrow">EXPLORE</p>
+                <h2>Browse Categories</h2>
+                <p>Explore books based on your interests.</p>
+            </div>
+
+            <div class="category-container">
+                <a href="{% url 'technology' %}" class="category-link">
+                    <div class="category-card">
+                        <div class="category-icon">💻</div>
+                        <h3>Technology</h3>
+                        <p>Programming, computers and innovation.</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'personal' %}" class="category-link">
+                    <div class="category-card">
+                        <div class="category-icon">🧠</div>
+                        <h3>Personal Development</h3>
+                        <p>Improve your skills and mindset.</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'science' %}" class="category-link">
+                    <div class="category-card">
+                        <div class="category-icon">🔬</div>
+                        <h3>Science</h3>
+                        <p>Discover science and research.</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'history' %}" class="category-link">
+                    <div class="category-card">
+                        <div class="category-icon">🏺</div>
+                        <h3>History</h3>
+                        <p>Explore the past and civilizations.</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section class="about-section">
+            <div class="about-content">
+                <p class="eyebrow">ABOUT BOOKVAULT</p>
+                <h2>One place for <span>curious minds.</span></h2>
+                <p>
+                    BookVault helps you discover free books available online. Our goal is to make
+                    finding useful reading resources simple, accessible, and enjoyable for everyone.
+                </p>
+                <a href="{% url 'about' %}" class="main-btn">Learn More</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-logo">📚 BookVault</div>
+        <p>Learn • Read • Grow</p>
+        <div class="footer-line"></div>
+        <p class="copyright">© 2026 BookVault</p>
+    </footer>
+
+    <script src="{% static 'js/home.js' %}"></script>
+</body>
+</html>

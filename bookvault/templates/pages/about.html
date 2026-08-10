@@ -1,0 +1,112 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About BookVault</title>
+    <meta name="description" content="Learn about BookVault and our mission to make reading more accessible and inspiring.">
+    <link rel="stylesheet" href="{% static 'css/about.css' %}">
+</head>
+<body class="theme-light">
+    <header class="topbar">
+        <a href="{% url 'home' %}" class="brand">📚 BookVault</a>
+        <nav class="topnav">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'login' %}" class="nav-btn">Login</a>
+            <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">🌙</button>
+        </nav>
+    </header>
+
+    <main class="about-page">
+        <section class="hero-about">
+            <div class="hero-copy">
+                <p class="eyebrow">ABOUT US</p>
+                <h1>We help readers discover <span>better books</span> every day.</h1>
+                <p>
+                    BookVault was created to make reading easier, more inspiring, and more accessible for everyone.
+                    We connect readers with valuable, free resources and help them explore ideas that grow their mind.
+                </p>
+                <div class="hero-actions">
+                    <a href="{% url 'home' %}" class="primary-btn">Explore Books</a>
+                    <a href="{% url 'login' %}" class="secondary-btn">Join Now</a>
+                    
+                </div>
+
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <strong>100%</strong>
+                        <span>Free learning</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>24/7</strong>
+                        <span>Access</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>{{Count}}</strong>
+                        <span>Books Available</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>Simple</strong>
+                        <span>Reading flow</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <div class="mini-icon">📖</div>
+                <h3>What we offer</h3>
+                <ul>
+                    <li>Curated free books</li>
+                    <li>Simple category browsing</li>
+                    <li>A calm reading experience</li>
+                </ul>
+                <a href="{% url 'home' %}" class="card-link">Browse library →</a>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="feature-box">
+                <span class="feature-icon">🌱</span>
+                <h3>Grow</h3>
+                <p>Explore stories, ideas, and learning resources that help you become better every day.</p>
+            </div>
+
+            <div class="feature-box">
+                <span class="feature-icon">📚</span>
+                <h3>Read</h3>
+                <p>Discover books that are interesting, useful, and easy to access from one place.</p>
+            </div>
+
+            <div class="feature-box">
+                <span class="feature-icon">🤝</span>
+                <h3>Connect</h3>
+                <p>Build a reading habit and make learning part of your daily life with BookVault.</p>
+            </div>
+        </section>
+
+        <section class="mission">
+            <div class="mission-text">
+                <p class="eyebrow">OUR MISSION</p>
+                <h2>Make knowledge more available to everyone.</h2>
+                <p>
+                    We believe reading should be simple, welcoming, and useful. BookVault brings together a collection of valuable books
+                    and learning content so users can explore without stress and enjoy the process of discovering new ideas.
+                </p>
+                <div class="mission-actions">
+                    <a href="{% url 'home' %}" class="primary-btn">Start Reading</a>
+                    <a href="{% url 'login' %}" class="secondary-btn">Create Account</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>BookVault • Learn • Read • Grow</p>
+    </footer>
+
+    <script src="{% static 'js/about.js' %}"></script>
+</body>
+</html>
+
+
