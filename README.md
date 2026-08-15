@@ -9,7 +9,7 @@ here is a quick walkthrough of BookVault in action:
 - readers can view and read book files directly
 - users can browse books by categories
 - users can add books to their favorites
-- there is a secure login system
+- User authentication and login system
   
 ## Built with :
 - Backend: python,Django
